@@ -27,6 +27,7 @@ export default defineConfig({
           text: '视频生成实验',
           items: [
             { text: '实验目录', link: '/experiments/' },
+            { text: '下班实拍 → 多世界穿越短片', link: '/experiments/office-world-swap' },
             { text: '实验记录模板', link: '/experiments/template' }
           ]
         }

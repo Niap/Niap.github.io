@@ -65,6 +65,7 @@ export default defineConfig({
               text: '随笔与感想',
               items: [
                 { text: '全部随笔', link: '/notes/' },
+                { text: '讯飞语音电子书', link: '/notes/iflytek-voicebook' },
                 { text: '建站第一篇', link: '/notes/hello-world' }
               ]
             }
@@ -126,6 +127,7 @@ export default defineConfig({
               text: 'Notes & Reflections',
               items: [
                 { text: 'All Notes', link: '/en/notes/' },
+                { text: 'iFLYTEK Voice E-Book', link: '/en/notes/iflytek-voicebook' },
                 { text: 'First Note: Keeping the Process', link: '/en/notes/hello-world' }
               ]
             }

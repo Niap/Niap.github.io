@@ -45,6 +45,7 @@ export default defineConfig({
           { text: '首页', link: '/' },
           { text: '视频实验', link: '/experiments/' },
           { text: '随笔感想', link: '/notes/' },
+          { text: '寻飞听书', link: 'https://niap.github.io/voicebook/' },
           { text: '关于', link: '/about' }
         ],
 
@@ -105,6 +106,7 @@ export default defineConfig({
           { text: 'Home', link: '/en/' },
           { text: 'Experiments', link: '/en/experiments/' },
           { text: 'Notes', link: '/en/notes/' },
+          { text: 'Voicebook', link: 'https://niap.github.io/voicebook/' },
           { text: 'About', link: '/en/about' }
         ],
 

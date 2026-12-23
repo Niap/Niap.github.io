@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#111718">
+<title>赤岭防线 · RIDGEWATCH</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style-2a4ff47502.css">
+</head>
+<body data-mode="load">
+<canvas id="world"></canvas>
+<div id="vignette"></div>
+<canvas id="hud"></canvas>
+<div id="scrim"></div>
+<header>
+  <div class="badge">
+    <svg viewBox="0 0 56 52" fill="currentColor"><path d="M3 4h50l-3 12-5-7H11l-5 7zm1 27L21 9l6 8-4 6-2-4L11 33l17 11 16-11-12-16-10 15h9l-4-5 4-6 10 14H15L32 8l20 24-24 17z"/></svg>
+    <span>RIDGEWATCH</span>
+  </div>
+  <nav>
+    <button id="sound" aria-label="静音" title="切换音效" class="icon"><svg viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5Z" fill="currentColor" stroke="none"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="m15 9 6 6m0-6-6 6"/></svg></button>
+    <button id="fullscreen" class="icon" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    <button id="pause" class="icon" aria-label="暂停"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></svg></button>
+  </nav>
+</header>
+<main id="menu">
+  <div class="eyebrow"><b></b><span id="kicker">第 07 哨所</span><i></i><span id="tag">高地防御战</span></div>
+  <h1 id="title">赤岭防线</h1>
+  <p id="copy">坚守山口四天，击退十二轮突袭，等到增援。</p>
+  <div id="stats"></div>
+  <div class="actions">
+    <button id="play" class="primary" disabled><span>加载战场</span><svg viewBox="0 0 24 24"><path d="m4 4 7 8-7 8m9-16 7 8-7 8" stroke-width="3"/></svg></button>
+    <button id="help"><svg viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v14q-4-2-10 1-6-3-10-1zm10 1v14"/></svg>操作指南</button>
+    <button id="restart" hidden>重新开始</button>
+  </div>
+</main>
+<footer><div class="hill"><svg viewBox="0 0 24 24"><path d="m1 19 7-12 4 6 4-9 7 15zM7 10l2 2 1-1"/></svg>赤岭山口<span></span>海拔 2,140 m</div><div id="best"></div></footer>
+<div id="guide" hidden>
+  <section>
+   <div class="eyebrow"><b></b>FIELD MANUAL</div>
+   <h2>操作指南</h2>
+   <div class="pc instructions">
+   <div><kbd>鼠标移动</kbd>转动炮台，左键持续开火</div>
+   <div><kbd>右键</kbd>按住放大瞄准</div>
+   <div><kbd>空格</kbd>机枪扫射步兵，重炮对付装甲</div>
+   <div><kbd>M</kbd>发射导弹，优先锁定准星附近的载具</div>
+   <div><kbd>F</kbd>发射照明弹，照亮前方阵地</div>
+   <div><kbd>B</kbd>呼叫三机编队，轰炸当前方向的敌军</div>
+   <div><kbd>A / D</kbd>左右转动，按 Q 快速转向</div>
+   <div><kbd>Esc / P</kbd>暂停并释放鼠标</div>
+   </div>
+   <div class="touch instructions">
+   <div><kbd>横屏</kbd>手机可横屏游玩。暂停后可用右上角全屏键切换，竖屏也能玩。</div>
+   <div><kbd>瞄准</kbd>滑动屏幕瞄准，点左下角「转向」快速转动炮台。</div>
+   <div><kbd>陀螺仪</kbd>点左侧开关并允许访问，轻转手机微调。放大后更稳。</div>
+   <div><kbd>机枪</kbd>按住右下角连续开火，另一只手可同时瞄准。</div>
+   <div><kbd>重炮</kbd>点「切重炮」，再按「重炮开火」。点「切机枪」换回。</div>
+   <div><kbd>导弹</kbd>对准目标点「发射导弹」，主武器保持不变。</div>
+   <div><kbd>支援</kbd>夜战点「照明弹」，点「空袭」呼叫三机编队轰炸前方。</div>
+   </div>
+   <p>前三轮先拦截运兵车，或等车门打开后扫射步兵。第 4 轮出现坦克，第 5 轮出现直升机。每关结束后自动补满炮弹、导弹、照明弹和空袭次数。前两关各可呼叫 1 次空袭，第 3 关起每关 2 次。夜间观察枪口火光和曳光，朝该方向发射照明弹。快速转向只对照亮的目标生效。暗处发射导弹时，先用准星瞄准目标。</p>
+   <details id="credits"><summary>美术、音效与授权</summary>
+    <p>步兵及伞兵使用 DanlyVostok 的 Military tactical suit (LowPolyGameReady)，按 CC BY 4.0 授权。游戏调整了比例和装备位置，增加了臂带、持枪、跑步、射击与空降动作。</p>
+    <p>sketchfab.com/3d-models/military-tactical-suit-lowpolygameready-ef698ce36b1545a78ce592dd3db4c7ed<br>creativecommons.org/licenses/by/4.0/</p>
+    <p>导弹采用 RickSlash 的 AIM-120 AMRAAM missile，按 CC BY 4.0 授权。游戏合并了网格，调整了比例、朝向与表面材质，并添加尾焰和烟迹。</p>
+    <p>sketchfab.com/3d-models/aim-120-amraam-missile-e52d37a110004e1480465bc6b0943ebc<br>creativecommons.org/licenses/by/4.0/</p>
+    <p>金属、地表、植被与天空素材来自 Poly Haven（CC0）。远山以 Mapzen Terrain Tiles 提供的 USGS 高程数据为基础绘制。</p>
+    <p>枪炮实录取自 Wikimedia Commons 收录的美国军方训练影像。F-18 飞越实录来自 Freesound 的 Pack489（CC0）。车辆录音来自 kyles、YellowJacketStudios、felix.blume、Filmscore（CC0）及美国陆军。完整出处见随包署名。</p>
+    <p lang="en">The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.</p>
+   </details>
+   <button class="primary" id="back">返回</button>
+  </section>
+</div>
+<div id="touchPad" class="touch">
+ <button id="gyro" aria-pressed="false" aria-label="陀螺仪瞄准">
+   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="11" transform="rotate(40 12 12)"/><path d="M2 12h20"/></svg>陀螺仪<i></i>
+ </button>
+ <button id="snap" aria-label="快速转向"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 8 8M4 5v7h7"/><path d="m12 16 3-6-6 3z" fill="currentColor"/></svg><span>转向</span></button>
+ <button id="missile">
+   <canvas aria-hidden="true" width="120" height="135"></canvas>
+   <span>发射导弹</span><b id="missileCount"></b>
+ </button>
+ <button id="flare"><canvas aria-hidden="true" width="90" height="159"></canvas><span>照明弹</span><b id="flareCount"></b></button>
+ <button id="strike"><canvas aria-hidden="true" width="120" height="159"></canvas><span>空袭</span><b id="strikeCount"></b><i>执行中</i></button>
+ <button id="zoom" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8M6 10h8"/></svg><span id="zoomText">放大</span></button>
+ <button id="switch">
+   <svg viewBox="0 0 24 24"><path d="M3 8h17l-4-5M21 16H4l4 5"/></svg>
+   <span id="switchText">切重炮</span><b id="switchCount"></b>
+ </button>
+ <button id="fire"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 0v10M0 16h10m12 0h10M16 22v10"/></svg><span id="fireText">机枪开火</span></button>
+</div>
+<div id="loader"><div class="badge">RIDGEWATCH</div><div id="loadText">正在进入赤岭山口…</div><progress id="progress"></progress></div>
+<script src="./game-0b1d91a84b.js"></script>
+</body>
+</html>
